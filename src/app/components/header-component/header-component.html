@@ -1,9 +1,16 @@
 <div class="header-container">
-  <div class="title">STEVE LUNT FINE ART {{ selectedPage() }}</div>
+  <div class="title" routerLink="/">STEVE LUNT FINE ART</div>
   <nav class="nav-bar">
-    <button class="nav-button" routerLink="/" (click)="updateSelectedPage('')">HOME</button>
-    <button class="nav-button" routerLink="/art">ART</button>
-    <button class="nav-button" routerLink="/about">ABOUT THE ARTIST</button>
-    <button class="nav-button" routerLink="/contact">CONTACT</button>
+    <button class="nav-button" [class.active]="selectedPage() === '/'" routerLink="/">HOME</button>
+    <button class="nav-button" [class.active]="selectedPage() === '/art'" routerLink="/art">
+      ART
+    </button>
+    <button class="nav-button" [class.active]="selectedPage() === '/about'" routerLink="/about">
+      ABOUT THE ARTIST
+    </button>
+    <button class="nav-button" [class.active]="selectedPage() === '/contact'" routerLink="/contact">
+      CONTACT
+    </button>
   </nav>
+  <hr />
 </div>

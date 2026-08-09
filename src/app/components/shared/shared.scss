@@ -1,0 +1,17 @@
+@use '@fontsource/cinzel';
+@use '@fontsource/quattrocento-sans';
+@use '../shared/colors.scss';
+
+@mixin font-primary {
+  font-family: 'Cinzel', sans-serif;
+  font-size: 2.2rem;
+  letter-spacing: 0.15rem;
+}
+
+@mixin img-border {
+  border: 1px solid colors.$font-color-primary;
+}
+
+@mixin img-style {
+  object-fit: contain;
+}

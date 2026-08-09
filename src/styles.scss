@@ -1,6 +1,15 @@
+@use './app/components/shared/colors';
+@use '@fontsource/quattrocento-sans';
+
 html,
 body {
   margin: 0;
   padding: 0;
   height: 100%;
+  color: colors.$font-color-primary;
+  font-family: 'Quattrocento Sans', sans-serif;
+}
+
+html {
+  scrollbar-gutter: stable;
 }

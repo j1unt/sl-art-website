@@ -1,5 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink, Router, NavigationEnd } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 @Component({
   selector: 'header-component',
@@ -8,9 +10,11 @@ import { RouterLink } from '@angular/router';
   styleUrl: './header-component.scss',
 })
 export class HeaderComponent {
-  protected selectedPage = signal<string>('');
-
-  protected updateSelectedPage(route: string) {
-    this.selectedPage.set(route);
-  }
+  private router = inject(Router);
+  protected selectedPage = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+  );
 }

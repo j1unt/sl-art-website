@@ -1,6 +1,12 @@
-@import '../shared//colors.scss';
+@use '../shared/colors';
 
 .home-container {
-  height: 100%;
-  background-color: $bg-primary;
+  background-color: colors.$bg-color-primary;
+}
+
+.highlighted-work {
+  height: 88vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
