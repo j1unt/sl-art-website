@@ -4,8 +4,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 100%;
+  max-width: clamp(200px, 25%, 70%);
+  max-height: clamp(150px, 25%, 70%);
 }
 
 img {

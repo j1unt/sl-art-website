@@ -1,13 +1,18 @@
 @use '../shared/colors';
 @use '../shared/shared';
 
-.header-container {
-  height: 12vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
+.header-root {
+  flex: 0 0 auto;
+  min-height: 120px;
   background-color: colors.$bg-color-primary;
+
+  .header-container {
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+  }
 
   .title {
     @include shared.font-primary;

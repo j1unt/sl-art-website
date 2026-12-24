@@ -1,16 +1,24 @@
-<div class="header-container">
-  <div class="title" routerLink="/">STEVE LUNT FINE ART</div>
-  <nav class="nav-bar">
-    <button class="nav-button" [class.active]="selectedPage() === '/'" routerLink="/">HOME</button>
-    <button class="nav-button" [class.active]="selectedPage() === '/art'" routerLink="/art">
-      ART
-    </button>
-    <button class="nav-button" [class.active]="selectedPage() === '/about'" routerLink="/about">
-      ABOUT THE ARTIST
-    </button>
-    <button class="nav-button" [class.active]="selectedPage() === '/contact'" routerLink="/contact">
-      CONTACT
-    </button>
-  </nav>
-  <hr />
+<div class="header-root">
+  <div class="header-container">
+    <div class="title" routerLink="/">STEVE LUNT FINE ART</div>
+    <nav class="nav-bar">
+      <button class="nav-button" [class.active]="selectedPage() === '/'" routerLink="/">
+        HOME
+      </button>
+      <button class="nav-button" [class.active]="selectedPage() === '/art'" routerLink="/art">
+        ART
+      </button>
+      <button class="nav-button" [class.active]="selectedPage() === '/about'" routerLink="/about">
+        ABOUT THE ARTIST
+      </button>
+      <button
+        class="nav-button"
+        [class.active]="selectedPage() === '/contact'"
+        routerLink="/contact"
+      >
+        CONTACT
+      </button>
+    </nav>
+    <hr />
+  </div>
 </div>
