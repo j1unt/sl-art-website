@@ -22,4 +22,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
+
+  @include shared.mobile {
+    margin-top: 1rem;
+
+    image {
+      max-width: min(85%, 26rem);
+    }
+  }
 }

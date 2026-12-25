@@ -30,7 +30,14 @@ const MAX_SCALE = 8;
 const ZOOM_STEP = 1.5;
 /** How many images to keep ready on either side, so that they can slide in and out of frame */
 const SLIDES_PER_SIDE = 2;
+/** How far to swipe before moving to another image, in pixels */
+const SWIPE_DISTANCE = 50;
 const FITTED = { scale: MIN_SCALE, x: 0, y: 0 };
+
+interface Point {
+  clientX: number;
+  clientY: number;
+}
 
 @Component({
   selector: 'art-viewer-component',
@@ -95,6 +102,12 @@ export class ArtViewerComponent {
     computation: () => 'idle',
   });
   protected dragging = signal(false);
+  /** How far the images are currently being swiped sideways, in pixels */
+  protected swipe = signal(0);
+  /** Last known position of each finger (or the mouse) that is held down on the stage */
+  private pointers = new Map<number, Point>();
+  /** Whether the current gesture has involved two fingers, in which case it's no longer a swipe */
+  private pinched = false;
 
   protected canZoomIn = computed(() => this.view().scale < MAX_SCALE);
   protected canZoomOut = computed(() => this.view().scale > MIN_SCALE);
@@ -150,15 +163,52 @@ export class ArtViewerComponent {
   }
 
   protected onPointerDown(event: PointerEvent) {
-    if (event.button !== 0 || !event.isPrimary || !this.canZoomOut()) return;
+    if (event.button !== 0 || this.pointers.size === 2) return;
+    // The mouse can only pan, swiping and pinching are for touch
+    if (event.pointerType === 'mouse' && !this.canZoomOut()) return;
     this.stage().nativeElement.setPointerCapture(event.pointerId);
+    this.pointers.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
+    if (this.pointers.size === 2) {
+      this.pinched = true;
+      this.swipe.set(0);
+    }
     this.dragging.set(true);
   }
 
   protected onPointerMove(event: PointerEvent) {
-    if (!this.dragging() || !event.isPrimary) return;
-    const { scale, x, y } = this.view();
-    this.moveTo(scale, x + event.movementX, y + event.movementY);
+    if (!this.pointers.has(event.pointerId)) return;
+    const before = measure([...this.pointers.values()]);
+    this.pointers.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
+    const after = measure([...this.pointers.values()]);
+    const movedX = after.clientX - before.clientX;
+    const movedY = after.clientY - before.clientY;
+
+    if (before.distance > 0 && after.distance > 0) {
+      this.zoomBy(after.distance / before.distance, before);
+    }
+    if (this.canZoomOut()) {
+      const { scale, x, y } = this.view();
+      this.moveTo(scale, x + movedX, y + movedY);
+    } else if (!this.pinched) {
+      this.swipe.update((swipe) => swipe + movedX);
+    }
+  }
+
+  protected onPointerUp() {
+    const swipe = this.swipe();
+    if (Math.abs(swipe) >= SWIPE_DISTANCE) {
+      this.step(swipe < 0 ? 1 : -1);
+    }
+  }
+
+  /** Follows every pointerup, and also happens when the browser interrupts the gesture */
+  protected onPointerLost(event: PointerEvent) {
+    this.pointers.delete(event.pointerId);
+    this.swipe.set(0);
+    if (this.pointers.size === 0) {
+      this.pinched = false;
+      this.dragging.set(false);
+    }
   }
 
   protected onKeydown(event: KeyboardEvent) {
@@ -192,7 +242,7 @@ export class ArtViewerComponent {
   }
 
   /** Zooms while keeping the given point (or the center) in place */
-  private zoomBy(factor: number, point?: { clientX: number; clientY: number }) {
+  private zoomBy(factor: number, point?: Point) {
     const { scale, x, y } = this.view();
     const newScale = Math.min(Math.max(scale * factor, MIN_SCALE), MAX_SCALE);
     const ratio = newScale / scale;
@@ -214,6 +264,17 @@ export class ArtViewerComponent {
       y: Math.min(Math.max(y, -maxY), maxY),
     });
   }
+}
+
+/** The center of one or two points, and the distance between them (0 for a single point) */
+function measure(points: Point[]): Point & { distance: number } {
+  const first = points[0];
+  const last = points[points.length - 1];
+  return {
+    clientX: (first.clientX + last.clientX) / 2,
+    clientY: (first.clientY + last.clientY) / 2,
+    distance: Math.hypot(last.clientX - first.clientX, last.clientY - first.clientY),
+  };
 }
 
 /** Remainder that stays positive for negative values, e.g. -1 becomes the last index */

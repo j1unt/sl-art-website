@@ -4,10 +4,10 @@
     <span class="copy-status" role="status">
       @switch (copyStatus()) {
         @case ('copied') {
-          Image copied
+          Copied
         }
         @case ('failed') {
-          Unable to copy image
+          Copy failed
         }
       }
     </span>
@@ -47,7 +47,8 @@
       (dblclick)="onDoubleClick($event)"
       (pointerdown)="onPointerDown($event)"
       (pointermove)="onPointerMove($event)"
-      (lostpointercapture)="dragging.set(false)"
+      (pointerup)="onPointerUp()"
+      (lostpointercapture)="onPointerLost($event)"
       (dragstart)="$event.preventDefault()"
     >
       @for (slide of slides(); track slide.position) {
@@ -56,6 +57,7 @@
           [class.current]="slide.offset === 0"
           [attr.inert]="slide.offset === 0 ? null : ''"
           [style.transform]="'translateX(' + slide.offset * 100 + '%)'"
+          [style.translate]="swipe() + 'px'"
         >
           <image
             [source]="slide.art.source"

@@ -45,7 +45,13 @@
     font-size: 1rem;
   }
 
-  &:hover .details,
+  // Touchscreens show the details in the viewer instead, which a tap opens
+  @include shared.hover {
+    .details {
+      opacity: 1;
+    }
+  }
+
   &:focus-visible .details {
     opacity: 1;
   }

@@ -79,4 +79,57 @@ describe('ArtViewerComponent', () => {
     await fixture.whenStable();
     expect(button('Zoom out').disabled).toBe(true);
   });
+
+  describe('touch', () => {
+    const touch = (type: string, clientX: number, pointerId = 1) =>
+      element
+        .querySelector('.stage')!
+        .dispatchEvent(
+          new PointerEvent(type, { pointerType: 'touch', pointerId, clientX, clientY: 100 }),
+        );
+    const lift = (clientX: number, pointerId = 1) => {
+      touch('pointerup', clientX, pointerId);
+      touch('lostpointercapture', clientX, pointerId);
+    };
+
+    beforeEach(() => {
+      // Not implemented by jsdom
+      HTMLElement.prototype.setPointerCapture = vi.fn();
+    });
+
+    it.each([
+      ['next', 200, 100, () => ARTWORKS[1].id],
+      ['previous', 100, 200, () => ARTWORKS.at(-1)!.id],
+    ])('should swipe to the %s image', (_, from, to, id) => {
+      touch('pointerdown', from);
+      touch('pointermove', to);
+      lift(to);
+      expect(navigate).toHaveBeenLastCalledWith(['/art', id()], { replaceUrl: true });
+    });
+
+    it('should stay on the image after a short or interrupted swipe', () => {
+      touch('pointerdown', 200);
+      touch('pointermove', 180);
+      lift(180);
+      touch('pointerdown', 200);
+      touch('pointermove', 50);
+      touch('lostpointercapture', 50);
+      expect(navigate).not.toHaveBeenCalled();
+    });
+
+    it('should zoom when pinching, without swiping', async () => {
+      touch('pointerdown', 100, 1);
+      touch('pointerdown', 200, 2);
+      touch('pointermove', 300, 2);
+      await fixture.whenStable();
+      expect(element.querySelector<HTMLElement>('.current image')!.style.transform).toContain(
+        'scale(2)',
+      );
+      touch('pointermove', 110, 2);
+      lift(110, 2);
+      touch('pointermove', 300, 1);
+      lift(300, 1);
+      expect(navigate).not.toHaveBeenCalled();
+    });
+  });
 });
