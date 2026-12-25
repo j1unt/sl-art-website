@@ -12,6 +12,12 @@ body {
 
 html {
   scrollbar-gutter: stable;
+
+  // Let fullscreen dialogs cover the whole window, including the scrollbar
+  &:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
 }
 
 app-root {

@@ -8,6 +8,23 @@
   letter-spacing: 0.15rem;
 }
 
+@mixin icon-button {
+  display: flex;
+  padding: 0.5rem;
+  border: none;
+  font-size: 1.5rem;
+  color: colors.$font-color-primary;
+  background-color: transparent;
+  transition: opacity 0.3s ease;
+  &:hover:not(:disabled) {
+    opacity: 60%;
+    cursor: pointer;
+  }
+  &:disabled {
+    opacity: 30%;
+  }
+}
+
 @mixin img-border {
   border: 1px solid colors.$font-color-primary;
 }

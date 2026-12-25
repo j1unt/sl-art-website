@@ -1,0 +1,30 @@
+<footer class="footer-container">
+  <hr />
+  <label class="title" for="newsletter-email">SIGN UP FOR THE NEWSLETTER</label>
+  <form class="sign-up-bar" (submit)="signUp($event, email)">
+    <input
+      #email
+      id="newsletter-email"
+      class="email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      placeholder="EMAIL ADDRESS"
+      required
+      [readOnly]="status() === 'sending'"
+    />
+    <button class="sign-up-button" type="submit" [disabled]="status() === 'sending'">
+      SIGN UP
+    </button>
+  </form>
+  <div class="status" role="status">
+    @switch (status()) {
+      @case ('success') {
+        Thank you for signing up!
+      }
+      @case ('error') {
+        Something went wrong, please try again later.
+      }
+    }
+  </div>
+</footer>

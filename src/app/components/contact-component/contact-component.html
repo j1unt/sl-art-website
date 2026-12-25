@@ -1,1 +1,56 @@
-<p>contact-component works!</p>
+<section class="contact-container">
+  <h1>Contact</h1>
+
+  <form #form (submit)="send($event, form)">
+    <label for="contact-name">Name</label>
+    <input
+      id="contact-name"
+      type="text"
+      name="name"
+      autocomplete="name"
+      required
+      [readOnly]="status() === 'sending'"
+    />
+
+    <label for="contact-email">Email Address</label>
+    <input
+      id="contact-email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      required
+      [readOnly]="status() === 'sending'"
+    />
+
+    <label for="contact-phone">Phone Number (optional)</label>
+    <input
+      id="contact-phone"
+      type="tel"
+      name="phone"
+      autocomplete="tel"
+      [readOnly]="status() === 'sending'"
+    />
+
+    <label for="contact-comments">Comments</label>
+    <textarea
+      id="contact-comments"
+      name="comments"
+      rows="6"
+      required
+      [readOnly]="status() === 'sending'"
+    ></textarea>
+
+    <button type="submit" [disabled]="status() === 'sending'">SUBMIT</button>
+  </form>
+
+  <div class="status" role="status">
+    @switch (status()) {
+      @case ('success') {
+        Thank you for your message!
+      }
+      @case ('error') {
+        Something went wrong, please try again later.
+      }
+    }
+  </div>
+</section>

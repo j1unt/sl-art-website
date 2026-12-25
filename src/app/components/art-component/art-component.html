@@ -1,1 +1,24 @@
-<div></div>
+<div class="art-container">
+  <div #gallery class="gallery" [style.height.px]="layout().height">
+    @for (tile of layout().tiles; track artworks[$index].id) {
+      @let art = artworks[$index];
+      <a
+        class="tile"
+        [routerLink]="[art.id]"
+        [style.left.px]="tile.left"
+        [style.top.px]="tile.top"
+        [style.width.px]="tile.width"
+        [style.height.px]="tile.height"
+      >
+        <image type="fill" loading="lazy" [source]="art.source" [alt]="art.name" />
+        <div class="details">
+          <div class="name">{{ art.name }}</div>
+          <div>{{ art.type }}</div>
+          <div>{{ art.size }}</div>
+          <div>{{ art.availability }}</div>
+        </div>
+      </a>
+    }
+  </div>
+</div>
+<router-outlet />

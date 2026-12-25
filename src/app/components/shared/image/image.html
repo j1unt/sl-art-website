@@ -1,1 +1,8 @@
-<img [src]="source()" [style.max-width]="maxWidth()" [style.max-height]="maxHeight()" />
+<img
+  [class.fill]="type() === 'fill'"
+  [attr.loading]="loading()"
+  [src]="source()"
+  [alt]="alt()"
+  [style.max-width]="maxWidth()"
+  [style.max-height]="maxHeight()"
+/>

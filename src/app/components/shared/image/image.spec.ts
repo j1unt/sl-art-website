@@ -8,11 +8,11 @@ describe('Image', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Image]
-    })
-    .compileComponents();
+      imports: [Image],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(Image);
+    fixture.componentRef.setInput('source', 'img/image0.jpeg');
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

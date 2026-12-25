@@ -1,0 +1,90 @@
+@use '../shared/colors';
+@use '../shared/shared';
+
+:host {
+  flex: 0 0 auto;
+  // Keeps the footer at the bottom of the window on short pages
+  margin-top: auto;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background-color: colors.$bg-color-primary;
+}
+
+hr {
+  width: 50vw;
+  height: 1px;
+  border: none;
+  background-color: colors.$font-color-primary;
+}
+
+.title {
+  @include shared.font-primary;
+  margin: 1rem 0;
+  font-size: 1rem;
+  letter-spacing: 0.05rem;
+  text-align: center;
+}
+
+.sign-up-bar {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid colors.$font-color-primary;
+
+  &:focus-within {
+    outline: 1px solid colors.$font-color-primary;
+  }
+
+  .email {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.75rem;
+    border: none;
+    outline: none; // Shown around the whole bar instead
+    font-family: inherit;
+    font-size: 1rem;
+    color: colors.$font-color-primary;
+    background-color: transparent;
+
+    &::placeholder {
+      @include shared.font-primary;
+      font-size: 0.85rem;
+      letter-spacing: 0.05rem;
+      color: colors.$font-color-hover;
+    }
+  }
+
+  .sign-up-button {
+    @include shared.font-primary;
+    flex: 0 0 auto;
+    padding: 0.75rem 1rem;
+    border: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05rem;
+    color: colors.$bg-color-primary;
+    background-color: colors.$font-color-primary;
+    transition: opacity 0.3s ease;
+
+    &:hover,
+    &:focus-visible,
+    &:disabled {
+      opacity: 60%;
+    }
+
+    &:hover:not(:disabled) {
+      cursor: pointer;
+    }
+  }
+}
+
+.status {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}

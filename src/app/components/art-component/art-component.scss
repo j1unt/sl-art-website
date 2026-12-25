@@ -1,0 +1,57 @@
+@use '../shared/colors';
+@use '../shared/shared';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.art-container {
+  flex: 1 1 auto;
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  background-color: colors.$bg-color-primary;
+}
+
+.gallery {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tile {
+  position: absolute;
+  overflow: hidden;
+  color: colors.$font-color-primary;
+  text-decoration: none;
+
+  .details {
+    @include shared.font-primary;
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.75rem;
+    border: 1px solid colors.$font-color-primary;
+    border-top: none;
+    background-color: color-mix(in srgb, colors.$bg-color-primary 88%, transparent);
+    font-size: 0.85rem;
+    letter-spacing: 0.05rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .name {
+    font-size: 1rem;
+  }
+
+  &:hover .details,
+  &:focus-visible .details {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid colors.$font-color-primary;
+    outline-offset: 2px;
+  }
+}
