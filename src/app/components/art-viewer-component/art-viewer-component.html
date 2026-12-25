@@ -1,0 +1,85 @@
+<dialog #dialog class="viewer" [attr.aria-label]="artwork().name" (close)="onClosed()">
+  <div class="toolbar">
+    <span class="place-in-list">{{ placeInList() }}</span>
+    <span class="copy-status" role="status">
+      @switch (copyStatus()) {
+        @case ('copied') {
+          Image copied
+        }
+        @case ('failed') {
+          Unable to copy image
+        }
+      }
+    </span>
+    <button
+      class="icon-button"
+      aria-label="Zoom out"
+      title="Zoom out"
+      [disabled]="!canZoomOut()"
+      (click)="zoomOut()"
+    >
+      <ng-icon name="featherZoomOut" />
+    </button>
+    <button
+      class="icon-button"
+      aria-label="Zoom in"
+      title="Zoom in"
+      [disabled]="!canZoomIn()"
+      (click)="zoomIn()"
+    >
+      <ng-icon name="featherZoomIn" />
+    </button>
+    <button class="icon-button" aria-label="Copy image" title="Copy image" (click)="copy()">
+      <ng-icon [name]="copyStatus() === 'copied' ? 'featherCheck' : 'featherCopy'" />
+    </button>
+    <button class="icon-button" aria-label="Close" title="Close" (click)="close()">
+      <ng-icon name="featherX" />
+    </button>
+  </div>
+
+  <div class="display">
+    <div
+      #stage
+      class="stage"
+      [class.zoomed]="canZoomOut()"
+      [class.dragging]="dragging()"
+      (wheel)="onWheel($event)"
+      (dblclick)="onDoubleClick($event)"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (lostpointercapture)="dragging.set(false)"
+      (dragstart)="$event.preventDefault()"
+    >
+      @for (slide of slides(); track slide.position) {
+        <div
+          class="slide"
+          [class.current]="slide.offset === 0"
+          [attr.inert]="slide.offset === 0 ? null : ''"
+          [style.transform]="'translateX(' + slide.offset * 100 + '%)'"
+        >
+          <image
+            [source]="slide.art.source"
+            [alt]="slide.art.name"
+            [style.transform]="slide.offset === 0 ? transform() : null"
+          />
+        </div>
+      }
+    </div>
+    <button
+      class="icon-button previous"
+      aria-label="Previous image"
+      title="Previous image"
+      (click)="step(-1)"
+    >
+      <ng-icon name="featherChevronLeft" />
+    </button>
+    <button class="icon-button next" aria-label="Next image" title="Next image" (click)="step(1)">
+      <ng-icon name="featherChevronRight" />
+    </button>
+  </div>
+
+  <div class="details">
+    <div class="name">{{ artwork().name }}</div>
+    <div>{{ artwork().type }} | {{ artwork().size }} | {{ artwork().availability }}</div>
+  </div>
+</dialog>

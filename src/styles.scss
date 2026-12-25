@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+@use './app/components/shared/colors';
+@use '@fontsource/quattrocento-sans';
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  color: colors.$font-color-primary;
+  font-family: 'Quattrocento Sans', sans-serif;
+}
+
+html {
+  scrollbar-gutter: stable;
+
+  // Let fullscreen dialogs cover the whole window, including the scrollbar
+  &:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

@@ -1,0 +1,124 @@
+@use '../shared/colors';
+@use '../shared/shared';
+
+.viewer {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  @include shared.font-primary;
+  font-size: 0.85rem;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  color: colors.$font-color-primary;
+  background-color: colors.$bg-color-primary;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.icon-button {
+  @include shared.icon-button;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.5rem 1rem;
+
+  .place-in-list {
+    margin-right: auto;
+    padding-left: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .copy-status {
+    margin-right: 0.5rem;
+  }
+}
+
+.display {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  .previous,
+  .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    background-color: color-mix(in srgb, colors.$bg-color-primary 70%, transparent);
+  }
+
+  .previous {
+    left: 0.5rem;
+  }
+
+  .next {
+    right: 0.5rem;
+  }
+}
+
+.stage {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 2px 4.5rem;
+    transition: transform 0.5s ease;
+  }
+
+  image {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    transition: transform 0.15s ease;
+  }
+
+  &.zoomed {
+    cursor: grab;
+    // Dragging pans the image, pinching is left to the browser
+    touch-action: pinch-zoom;
+  }
+
+  &.dragging {
+    cursor: grabbing;
+
+    image {
+      transition: none;
+    }
+  }
+}
+
+.details {
+  padding: 1rem;
+  text-align: center;
+  line-height: 1.5;
+
+  .name {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .stage .slide {
+    padding: 2px 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .slide {
+    transition: none;
+  }
+}

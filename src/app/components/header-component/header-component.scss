@@ -1,0 +1,58 @@
+@use '../shared/colors';
+@use '../shared/shared';
+
+.header-root {
+  flex: 0 0 auto;
+  min-height: 120px;
+  background-color: colors.$bg-color-primary;
+
+  .header-container {
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .title {
+    @include shared.font-primary;
+    margin: 1rem 0 8px 0;
+    &:hover {
+      opacity: 60%;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+  }
+
+  .nav-bar {
+    display: flex;
+    justify-content: center;
+    max-width: 50%;
+    .nav-button {
+      @include shared.font-primary;
+      font-size: 1rem;
+      letter-spacing: 0.05rem;
+      border: none;
+      color: colors.$font-color-primary;
+      background-color: colors.$bg-color-primary;
+      margin: 0 0.5rem 0 0.5rem;
+      &:hover {
+        opacity: 60%;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+      }
+    }
+  }
+}
+
+.active {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+}
+
+hr {
+  width: 50vw;
+  border: none;
+  background-color: colors.$font-color-primary;
+  height: 1px;
+}

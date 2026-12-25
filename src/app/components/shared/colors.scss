@@ -1,0 +1,33 @@
+// Off-Whites & Paper Tones
+$stone-50: #fdfcfb; // Use for main backgrounds
+$stone-100: #f5f2ed; // Secondary sections/cards
+$stone-200: #e8e4db; // Borders and dividers
+
+$haze-50: #f8fafc; // Morning mist (very light gray)
+$haze-100: #f1f5f9; // Cloud cover
+$haze-200: #e2e8f0; // Blue-tinted slate (great for hover states)
+$haze-300: #cbd5e1; // Weathered stone
+
+// Deep Grays & Charcoals
+$stone-700: #57534e; // Soft UI text
+$stone-800: #292524; // Headings
+$stone-900: #1c1917; // Rich "Gallery Black" for high contrast
+
+// Sage / Moss (Natural)
+$moss-300: #a3b18a;
+$moss-500: #588157; // Secondary / Success
+
+$laurel-300: #a7ad9b; // Dusty leaf
+$laurel-500: #707762; // Mountain laurel leaf
+$hemlock-700: #4a5d4e; // Deep evergreen shadow
+$spruce-900: #2d362e; // The "Black Forest" look
+
+$river-rock: #94a3b8; // Wet river stone
+$shale-600: #64748b; // Exposed cliffside
+$iron-clay: #8b5e34; // Deep Appalachian red-clay
+$lichen: #d4d9af; // Pale yellow-green found on bark
+
+// -- MAIN PALETTE --
+$bg-color-primary: $haze-100;
+$font-color-primary: $stone-900;
+$font-color-hover: $stone-700;

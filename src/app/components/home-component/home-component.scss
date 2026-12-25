@@ -1,0 +1,25 @@
+@use '../shared/colors';
+@use '../shared/shared';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.home-container {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  background-color: colors.$bg-color-primary;
+}
+
+.highlighted-work {
+  margin: 2rem 0 1rem 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

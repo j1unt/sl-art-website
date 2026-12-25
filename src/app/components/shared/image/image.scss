@@ -1,0 +1,28 @@
+@use '../shared';
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: clamp(200px, 25%, 70%);
+  max-height: clamp(150px, 25%, 70%);
+}
+
+:host(.fill) {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+img {
+  @include shared.img-border;
+  @include shared.img-style;
+
+  &.fill {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // Avoids hairline gaps caused by the border
+  }
+}
