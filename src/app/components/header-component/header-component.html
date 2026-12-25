@@ -1,23 +1,34 @@
 <div class="header-root">
   <div class="header-container">
     <div class="title" routerLink="/">STEVE LUNT FINE ART</div>
-    <nav class="nav-bar">
-      <button class="nav-button" [class.active]="selectedPage() === '/'" routerLink="/">
-        HOME
-      </button>
-      <button class="nav-button" [class.active]="selectedPage() === '/art'" routerLink="/art">
-        ART
-      </button>
-      <button class="nav-button" [class.active]="selectedPage() === '/about'" routerLink="/about">
-        ABOUT THE ARTIST
-      </button>
-      <button
-        class="nav-button"
-        [class.active]="selectedPage() === '/contact'"
-        routerLink="/contact"
-      >
-        CONTACT
-      </button>
+    <button
+      class="menu-button"
+      aria-controls="main-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      MENU
+      <ng-icon name="featherChevronDown" />
+    </button>
+    <nav id="main-menu" class="nav-bar" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
+      <div class="nav-items">
+        <button class="nav-button" [class.active]="selectedPage() === '/'" routerLink="/">
+          HOME
+        </button>
+        <button class="nav-button" [class.active]="selectedPage() === '/art'" routerLink="/art">
+          ART
+        </button>
+        <button class="nav-button" [class.active]="selectedPage() === '/about'" routerLink="/about">
+          ABOUT THE ARTIST
+        </button>
+        <button
+          class="nav-button"
+          [class.active]="selectedPage() === '/contact'"
+          routerLink="/contact"
+        >
+          CONTACT
+        </button>
+      </div>
     </nav>
     <hr />
   </div>

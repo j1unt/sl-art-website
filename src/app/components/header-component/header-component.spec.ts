@@ -21,4 +21,25 @@ describe('HeaderComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should toggle the menu, and close it when a link is chosen', async () => {
+    const element: HTMLElement = fixture.nativeElement;
+    const button = element.querySelector<HTMLButtonElement>('.menu-button')!;
+    const nav = element.querySelector('nav')!;
+    const expectOpen = async (open: boolean) => {
+      await fixture.whenStable();
+      expect(button.getAttribute('aria-expanded')).toBe(String(open));
+      expect(nav.classList.contains('open')).toBe(open);
+    };
+
+    await expectOpen(false);
+    button.click();
+    await expectOpen(true);
+    button.click();
+    await expectOpen(false);
+    button.click();
+    await expectOpen(true);
+    element.querySelector<HTMLButtonElement>('.nav-button')!.click();
+    await expectOpen(false);
+  });
 });

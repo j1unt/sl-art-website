@@ -71,7 +71,10 @@ hr {
     background-color: colors.$font-color-primary;
     transition: opacity 0.3s ease;
 
-    &:hover,
+    @include shared.hover {
+      opacity: 60%;
+    }
+
     &:focus-visible,
     &:disabled {
       opacity: 60%;

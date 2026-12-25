@@ -6,42 +6,127 @@
   min-height: 120px;
   background-color: colors.$bg-color-primary;
 
-  .header-container {
-    padding-top: 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    align-items: center;
+  @include shared.mobile {
+    min-height: 0;
   }
+}
 
-  .title {
-    @include shared.font-primary;
-    margin: 1rem 0 8px 0;
-    &:hover {
-      opacity: 60%;
-      cursor: pointer;
-      transition: opacity 0.3s ease;
+.header-container {
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+
+  @include shared.mobile {
+    padding-top: 0.5rem;
+  }
+}
+
+.title {
+  @include shared.font-primary;
+  // The title is about 12.1em wide, so this shrinks it to fit on one line with 1rem at the sides.
+  // Adjust the 12.4 if the text changes.
+  font-size: min(2.2rem, calc((100vw - 2rem) / 12.4));
+  letter-spacing: 0.068em;
+  white-space: nowrap;
+  margin: 1rem 0 8px 0;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  @include shared.hover {
+    opacity: 60%;
+  }
+}
+
+.menu-button,
+.nav-button {
+  @include shared.font-primary;
+  font-size: 1rem;
+  letter-spacing: 0.05rem;
+  border: none;
+  color: colors.$font-color-primary;
+  background-color: transparent;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+  @include shared.hover {
+    opacity: 60%;
+  }
+}
+
+.nav-button {
+  margin: 0 0.5rem;
+  white-space: nowrap;
+
+  // Large enough to tap reliably
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+
+.nav-items {
+  display: flex;
+  justify-content: center;
+}
+
+.menu-button {
+  display: none;
+}
+
+// The navigation collapses into a menu that expands below its button
+@include shared.mobile {
+  .menu-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1rem;
+
+    ng-icon {
+      transition: transform 0.3s ease;
+    }
+
+    &[aria-expanded='true'] ng-icon {
+      transform: rotate(180deg);
     }
   }
 
   .nav-bar {
-    display: flex;
-    justify-content: center;
-    max-width: 50%;
-    .nav-button {
-      @include shared.font-primary;
-      font-size: 1rem;
-      letter-spacing: 0.05rem;
-      border: none;
-      color: colors.$font-color-primary;
-      background-color: colors.$bg-color-primary;
-      margin: 0 0.5rem 0 0.5rem;
-      &:hover {
-        opacity: 60%;
-        cursor: pointer;
-        transition: opacity 0.3s ease;
-      }
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 100%;
+    // Keeps the collapsed links from being focused or read out
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.3s ease,
+      visibility 0.3s;
+
+    &.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
     }
+  }
+
+  .nav-items {
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .nav-button {
+    flex: 0 0 auto;
+    min-height: 48px;
+    margin: 0;
+
+    &:focus-visible {
+      outline-offset: -2px; // Would be cut off by the overflow otherwise
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar,
+  .menu-button ng-icon {
+    transition: none !important;
   }
 }
 

@@ -24,4 +24,6 @@ app-root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  // Excludes the space behind a mobile browser's address bar
+  min-height: 100svh;
 }
