@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  // Must match the name of the Worker in the Cloudflare dashboard
+  "name": "sl-art-website",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist/sl-art-website/browser",
+    // Serve index.html for unknown paths so Angular handles routes like /art/3
+    "not_found_handling": "single-page-application"
+  },
+  // Required by `wrangler preview`
+  "previews": {}
+}
